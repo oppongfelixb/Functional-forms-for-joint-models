@@ -163,7 +163,98 @@ jm_delta_recent <- update(
 summary(jm_delta_recent)
 ```
 
----
+# Two step approach for modelling biomarker variability
+
+This section illustrates the two step approach for incorporating time dependent biomarker variability into a joint model, as described in the accompanying paper. The approach uses the absolute residuals from an initial linear mixed effects model as empirical proxies for within subject variability. A correction is applied to the log absolute residuals so that, under normally distributed residual errors, their expected value corresponds to the log residual standard deviation.
+
+## Step 1: Fit the initial longitudinal model and derive the variability measure
+
+We first fit a linear mixed effects model for log serum bilirubin, assuming constant residual variance. The absolute residuals are then extracted and transformed into corrected log absolute residuals.
+
+```{r variability-step1}
+
+# Fit the initial longitudinal model
+fit_mean_var <- lme(
+  log(serBilir) ~ ns(year, 2),
+  random = ~ ns(year, 2) | id,
+  data = pbc2
+)
+
+# Extract residuals
+pbc2$resid <- residuals(fit_mean_var)
+pbc2$resid_abs <- abs(pbc2$resid)
+
+# Calculate the correction constant
+expected_log_abs_z <- 0.5 * (
+  digamma(0.5) + log(2)
+)
+
+# Calculate corrected log absolute residuals
+pbc2$log_resid_abs_corr <-
+  log(pbc2$resid_abs) - expected_log_abs_z
+
+pbc2$log_serBilir=log(pbc2$serBilir)
+```
+
+## Step 2: Model the variability measure
+
+The corrected log absolute residuals are modelled as a longitudinal outcome using a linear mixed effects model with subject specific random intercepts and slopes.
+
+```{r variability-step2}
+  fit_var <- lme(
+    log_resid_abs_corr ~ year,
+    random = ~ year | id,
+    data = pbc2
+  )
+```
+
+## Step 3: Fit the joint model incorporating biomarker mean and variability
+
+The two longitudinal submodels are combined in a joint model. The current underlying biomarker value is linked to the hazard through a current value association, while the variability process is linked through the exponentiated fitted trajectory of the corrected log absolute residuals.
+
+```{r variability-joint-model}
+
+fit_mean_var <- lme(
+  log_serBilir ~ ns(year, 2),
+  random = ~ ns(year, 2) | id,
+  data = pbc2
+)
+
+fit_var <- lme(
+    log_resid_abs_corr ~ year,
+    random = ~ year | id,
+    data = pbc2
+)
+
+Mixed_var <- list(
+  fit_mean_var,
+  fit_var
+)
+
+fforms_var <- list(
+  log_serBilir = ~ value(log_serBilir),
+  log_resid_abs_corr = ~ vexp(value(log_resid_abs_corr))
+)
+
+fit_cox_var <- coxph(
+  Surv(years, status2) ~ sex,
+  data = pbc2.id,
+  x = TRUE
+)
+
+jm_variability <- jm(
+    fit_cox_var,
+    Mixed_var,
+    time_var = "year",
+    functional_forms = fforms_var,
+    n_chains = 5,
+    n_iter = 10000,
+    n_burnin = 5000
+  )
+
+summary(jm_variability)
+```
+
 
 <h2>References</h2>
 

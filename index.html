@@ -1551,15 +1551,15 @@ models</h1>
   fit_mixed,
   time_var = &quot;year&quot;,
   n_chains = 5,
-  n_iter = 5000,
-  n_burnin = 1000
+  n_iter = 10000,
+  n_burnin = 5000
 )
 
 summary(jm_current)</code></pre>
 <pre><code>## 
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
-##     time_var = &quot;year&quot;, n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##     time_var = &quot;year&quot;, n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
@@ -1567,34 +1567,34 @@ summary(jm_current)</code></pre>
 ##   log(serBilir): 1945
 ## 
 ##                  DIC     WAIC      LPML
-## marginal    4007.151 4031.999 -2307.661
-## conditional 6145.680 5886.065 -3265.997
+## marginal    3991.877 4011.757 -2353.047
+## conditional 6145.730 5884.950 -3279.082
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 1.0050 (Intr) n(,2)1
-## n(,2)1 2.2919 0.3361       
-## n(,2)2 2.2258 0.2897 0.5004
+## (Intr) 1.0019 (Intr) n(,2)1
+## n(,2)1 2.2555 0.3244       
+## n(,2)2 2.1973 0.2512 0.4820
 ## 
 ## Survival outcome:
-##                         Mean  StDev    2.5%  97.5%      P   Rhat
-## sexfemale            -0.2005 0.2722 -0.7029 0.3592 0.4537 1.0034
-## value(log(serBilir))  1.3086 0.0926  1.1292 1.4936 0.0000 1.0218
+##                         Mean  StDev    2.5%  97.5%     P   Rhat
+## sexfemale            -0.1957 0.2619 -0.6851 0.3347 0.461 1.0007
+## value(log(serBilir))  1.2955 0.0932  1.1207 1.4846 0.000 1.0144
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5113 0.0580 0.3970 0.6267 0 1.0005
-## ns(year, 2)1 2.3738 0.1868 2.0167 2.7472 0 1.0288
-## ns(year, 2)2 2.2455 0.3014 1.6793 2.8732 0 1.0633
-## sigma        0.3018 0.0061 0.2899 0.3139 0 1.0151
+## (Intercept)  0.5108 0.0581 0.3974 0.6258 0 1.0000
+## ns(year, 2)1 2.3558 0.1796 2.0171 2.7269 0 1.0041
+## ns(year, 2)2 2.1945 0.2822 1.6745 2.8018 0 1.0196
+## sigma        0.3018 0.0061 0.2901 0.3140 0 1.0004
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.3 min</code></pre>
+## time: 1.9 min</code></pre>
 <hr />
 </div>
 <div id="time-dependent-slope" class="section level2" number="4.2">
@@ -1610,7 +1610,7 @@ summary(jm_slope)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~velocity(log(serBilir)), 
-##     n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##     n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
@@ -1618,34 +1618,34 @@ summary(jm_slope)</code></pre>
 ##   log(serBilir): 1945
 ## 
 ##                  DIC     WAIC      LPML
-## marginal    4196.885 4393.348 -3417.364
-## conditional 6081.326 5829.436 -3227.424
+## marginal    4192.073 4373.689 -3028.651
+## conditional 6082.427 5832.266 -3275.766
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 0.9685 (Intr) n(,2)1
-## n(,2)1 3.1623 0.6439       
-## n(,2)2 3.1168 0.7055 0.8569
+## (Intr) 0.9638 (Intr) n(,2)1
+## n(,2)1 3.0909 0.6327       
+## n(,2)2 2.9719 0.6859 0.8441
 ## 
 ## Survival outcome:
 ##                            Mean  StDev    2.5%   97.5%      P   Rhat
-## sexfemale               -0.4709 0.3627 -1.1686  0.2532 0.1973 1.0093
-## velocity(log(serBilir))  9.2486 1.0213  7.3616 11.4561 0.0000 1.1226
+## sexfemale               -0.4783 0.3478 -1.1460  0.2198 0.1746 1.0024
+## velocity(log(serBilir))  8.9636 1.0645  7.1006 11.2900 0.0000 1.0291
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5117 0.0561 0.4028 0.6231 0 1.0006
-## ns(year, 2)1 3.2675 0.2280 2.8318 3.7240 0 1.0293
-## ns(year, 2)2 3.6507 0.3386 3.0314 4.3555 0 1.0878
-## sigma        0.3135 0.0068 0.3007 0.3272 0 1.0107
+## (Intercept)  0.5111 0.0561 0.4019 0.6218 0 1.0000
+## ns(year, 2)1 3.2258 0.2273 2.7932 3.6797 0 1.0270
+## ns(year, 2)2 3.5427 0.3311 2.9208 4.2164 0 1.0853
+## sigma        0.3128 0.0068 0.2996 0.3267 0 1.0043
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.2 min</code></pre>
+## time: 2.6 min</code></pre>
 <hr />
 </div>
 <div id="acceleration" class="section level2" number="4.3">
@@ -1660,7 +1660,7 @@ summary(jm_acceleration)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~acceleration(log(serBilir)), 
-##     n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##     n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
@@ -1668,34 +1668,34 @@ summary(jm_acceleration)</code></pre>
 ##   log(serBilir): 1945
 ## 
 ##                  DIC     WAIC      LPML
-## marginal    4129.348 4078.459 -2117.425
-## conditional 6173.670 5924.451 -3290.167
+## marginal    4122.494 4074.260 -2141.383
+## conditional 6180.337 5926.323 -3303.932
 ## 
 ## Random-effects covariance matrix:
 ##                             
 ##        StdDev   Corr        
-## (Intr) 0.9628 (Intr)  n(,2)1
-## n(,2)1 2.0117 0.1694        
-## n(,2)2 2.0076 -0.5262 0.2532
+## (Intr) 0.9638 (Intr)  n(,2)1
+## n(,2)1 1.9913 0.1484        
+## n(,2)2 2.0646 -0.5524 0.2520
 ## 
 ## Survival outcome:
-##                                 Mean  StDev     2.5%    97.5%      P   Rhat
-## sexfemale                    -0.2462 0.3462  -0.8807   0.4662 0.4589 1.0060
-## acceleration(log(serBilir)) -26.4153 4.2179 -34.7504 -18.9911 0.0000 1.0808
+##                                 Mean  StDev     2.5%    97.5%     P   Rhat
+## sexfemale                    -0.2459 0.3436  -0.8895   0.4487 0.472 1.0030
+## acceleration(log(serBilir)) -26.3843 4.1066 -35.3625 -19.6337 0.000 1.0358
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5%     P   Rhat
-## (Intercept)  0.4961 0.0562 0.3863 0.6054 0e+00 1.0001
-## ns(year, 2)1 1.9140 0.1738 1.5770 2.2570 0e+00 1.0892
-## ns(year, 2)2 0.9632 0.2682 0.3981 1.4492 7e-04 1.1768
-## sigma        0.3130 0.0071 0.2995 0.3273 0e+00 1.0322
+## (Intercept)  0.4966 0.0562 0.3860 0.6062 0.000 1.0001
+## ns(year, 2)1 1.8968 0.1674 1.5658 2.2257 0.000 1.0163
+## ns(year, 2)2 0.9344 0.2618 0.3753 1.4171 0.003 1.0344
+## sigma        0.3129 0.0068 0.2999 0.3266 0.000 1.0085
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.4 min</code></pre>
+## time: 2.5 min</code></pre>
 <hr />
 </div>
 <div id="cumulative-effect" class="section level2" number="4.4">
@@ -1711,42 +1711,42 @@ summary(jm_auc)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~area(log(serBilir)), 
-##     n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##     n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
 ## Number of observations:
 ##   log(serBilir): 1945
 ## 
-##                  DIC     WAIC      LPML
-## marginal    4011.163 3999.804 -2162.888
-## conditional 6175.562 5913.632 -3281.059
+##                  DIC     WAIC     LPML
+## marginal    4011.965 3995.216 -2141.68
+## conditional 6170.528 5909.664 -3289.98
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 1.0059 (Intr) n(,2)1
-## n(,2)1 2.1663 0.3160       
-## n(,2)2 2.0520 0.2689 0.4372
+## (Intr) 1.0023 (Intr) n(,2)1
+## n(,2)1 2.1453 0.3056       
+## n(,2)2 2.0113 0.2337 0.4287
 ## 
 ## Survival outcome:
-##                        Mean StDev    2.5%  97.5%      P   Rhat
-## sexfemale           -0.2117 0.271 -0.7127 0.3264 0.4519 1.0017
-## area(log(serBilir))  1.3385 0.093  1.1573 1.5248 0.0000 1.0199
+##                        Mean  StDev    2.5%  97.5%      P   Rhat
+## sexfemale           -0.2124 0.2689 -0.7096 0.3258 0.4395 1.0008
+## area(log(serBilir))  1.3311 0.0951  1.1516 1.5246 0.0000 1.0084
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5109 0.0581 0.3970 0.6269 0 1.0006
-## ns(year, 2)1 2.2385 0.1744 1.9058 2.5877 0 1.0140
-## ns(year, 2)2 2.0143 0.2639 1.5083 2.5592 0 1.0570
-## sigma        0.3038 0.0063 0.2918 0.3163 0 1.0093
+## (Intercept)  0.5106 0.0583 0.3977 0.6261 0 0.9999
+## ns(year, 2)1 2.2252 0.1723 1.8962 2.5700 0 1.0253
+## ns(year, 2)2 1.9721 0.2665 1.4705 2.5227 0 1.0631
+## sigma        0.3040 0.0063 0.2921 0.3167 0 1.0041
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.3 min</code></pre>
+## time: 2.6 min</code></pre>
 <hr />
 </div>
 <div id="restricted-cumulative-effect" class="section level2" number="4.5">
@@ -1765,45 +1765,45 @@ summary(jm_auc_recent)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~area(log(serBilir), 
-##         time_window = 1), n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##         time_window = 1), n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
 ## Number of observations:
 ##   log(serBilir): 1945
 ## 
-##                  DIC     WAIC      LPML
-## marginal    4008.886 4023.814 -2357.562
-## conditional 6157.294 5900.474 -3269.901
+##                 DIC     WAIC      LPML
+## marginal    3982.28 3963.282 -2171.801
+## conditional 6149.23 5888.380 -3286.532
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 1.0049 (Intr) n(,2)1
-## n(,2)1 2.2321 0.3268       
-## n(,2)2 2.1792 0.2829 0.4864
+## (Intr) 1.0034 (Intr) n(,2)1
+## n(,2)1 2.1942 0.3139       
+## n(,2)2 2.1085 0.2435 0.4569
 ## 
 ## Survival outcome:
 ##                                         Mean  StDev    2.5%  97.5%      P
-## sexfemale                            -0.2090 0.2736 -0.7121 0.3513 0.4343
-## area(log(serBilir), time_window = 1)  1.2886 0.0880  1.1161 1.4575 0.0000
+## sexfemale                            -0.2080 0.2644 -0.7005 0.3235 0.4398
+## area(log(serBilir), time_window = 1)  1.2764 0.0894  1.1041 1.4554 0.0000
 ##                                        Rhat
-## sexfemale                            1.0043
-## area(log(serBilir), time_window = 1) 1.0165
+## sexfemale                            1.0001
+## area(log(serBilir), time_window = 1) 1.0047
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5111 0.0580 0.3959 0.6254 0 1.0004
-## ns(year, 2)1 2.3150 0.1840 1.9579 2.6796 0 1.0239
-## ns(year, 2)2 2.1673 0.3033 1.5739 2.7588 0 1.0659
-## sigma        0.3029 0.0064 0.2905 0.3153 0 1.0145
+## (Intercept)  0.5109 0.0583 0.3979 0.6266 0 1.0000
+## ns(year, 2)1 2.2913 0.1693 1.9666 2.6300 0 1.0034
+## ns(year, 2)2 2.1030 0.2591 1.5998 2.6137 0 1.0207
+## sigma        0.3029 0.0062 0.2909 0.3153 0 1.0016
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.3 min</code></pre>
+## time: 2.5 min</code></pre>
 <hr />
 </div>
 <div id="change-from-baseline" class="section level2" number="4.6">
@@ -1819,7 +1819,7 @@ summary(jm_delta)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~Delta(log(serBilir)), 
-##     n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##     n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
@@ -1827,34 +1827,34 @@ summary(jm_delta)</code></pre>
 ##   log(serBilir): 1945
 ## 
 ##                  DIC     WAIC      LPML
-## marginal    4156.015 4234.722 -2592.328
-## conditional 6161.930 5908.804 -3285.921
+## marginal    4142.649 4170.557 -2466.186
+## conditional 6163.515 5909.286 -3304.302
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 0.9558 (Intr) n(,2)1
-## n(,2)1 2.6127 0.5716       
-## n(,2)2 2.1555 0.3223 0.6073
+## (Intr) 0.9509 (Intr) n(,2)1
+## n(,2)1 2.5709 0.5649       
+## n(,2)2 2.1297 0.2890 0.5836
 ## 
 ## Survival outcome:
 ##                         Mean  StDev    2.5%  97.5%      P   Rhat
-## sexfemale            -0.4074 0.3270 -1.0108 0.2593 0.2151 1.0029
-## Delta(log(serBilir))  7.5368 0.8819  5.9938 9.4740 0.0000 1.0510
+## sexfemale            -0.4029 0.3210 -1.0171 0.2356 0.2119 1.0018
+## Delta(log(serBilir))  7.5178 0.8814  5.9938 9.4933 0.0000 1.0336
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5004 0.0554 0.3913 0.6098 0 1.0004
-## ns(year, 2)1 2.7502 0.2008 2.3596 3.1534 0 1.0387
-## ns(year, 2)2 2.3906 0.3111 1.8037 3.0346 0 1.0884
-## sigma        0.3119 0.0070 0.2985 0.3263 0 1.0176
+## (Intercept)  0.5009 0.0557 0.3921 0.6105 0 1.0001
+## ns(year, 2)1 2.7333 0.1914 2.3684 3.1172 0 1.0115
+## ns(year, 2)2 2.3491 0.2986 1.7860 2.9463 0 1.0380
+## sigma        0.3118 0.0067 0.2988 0.3253 0 1.0026
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.3 min</code></pre>
+## time: 2.4 min</code></pre>
 <hr />
 </div>
 <div id="change-over-the-previous-year" class="section level2" number="4.7">
@@ -1871,7 +1871,7 @@ summary(jm_delta_recent)</code></pre>
 ## Call:
 ## JMbayes2::jm(Surv_object = fit_cox, Mixed_objects = fit_mixed, 
 ##     time_var = &quot;year&quot;, functional_forms = ~Delta(log(serBilir), 
-##         time_window = 1), n_chains = 5, n_iter = 5000, n_burnin = 1000)
+##         time_window = 1), n_chains = 5, n_iter = 10000, n_burnin = 5000)
 ## 
 ## Data Descriptives:
 ## Number of groups: 312        Number of events: 169 (54.2%)
@@ -1879,38 +1879,186 @@ summary(jm_delta_recent)</code></pre>
 ##   log(serBilir): 1945
 ## 
 ##                  DIC     WAIC      LPML
-## marginal    4198.867 4387.429 -2863.873
-## conditional 6106.169 5857.129 -3241.917
+## marginal    4178.632 4324.162 -2871.306
+## conditional 6106.943 5853.776 -3262.740
 ## 
 ## Random-effects covariance matrix:
 ##                            
 ##        StdDev   Corr       
-## (Intr) 0.9634 (Intr) n(,2)1
-## n(,2)1 3.0529 0.6297       
-## n(,2)2 2.8571 0.6492 0.8242
+## (Intr) 0.9608 (Intr) n(,2)1
+## n(,2)1 2.9840 0.6214       
+## n(,2)2 2.7404 0.6296 0.8116
 ## 
 ## Survival outcome:
 ##                                          Mean  StDev    2.5%   97.5%      P
-## sexfemale                             -0.4806 0.3491 -1.1489  0.2224 0.1771
-## Delta(log(serBilir), time_window = 1)  8.6772 0.9569  6.8598 10.6841 0.0000
+## sexfemale                             -0.4673 0.3425 -1.1061  0.2308 0.1883
+## Delta(log(serBilir), time_window = 1)  8.4406 0.9699  6.7005 10.4283 0.0000
 ##                                         Rhat
-## sexfemale                             1.0129
-## Delta(log(serBilir), time_window = 1) 1.0962
+## sexfemale                             1.0053
+## Delta(log(serBilir), time_window = 1) 1.0262
 ## 
 ## Longitudinal outcome: log(serBilir) (family = gaussian, link = identity)
 ##                Mean  StDev   2.5%  97.5% P   Rhat
-## (Intercept)  0.5091 0.0558 0.3993 0.6199 0 1.0015
-## ns(year, 2)1 3.1581 0.2258 2.7261 3.6185 0 1.0707
-## ns(year, 2)2 3.3718 0.3458 2.7406 4.1067 0 1.1855
-## sigma        0.3126 0.0069 0.2997 0.3267 0 1.0209
+## (Intercept)  0.5097 0.0559 0.4012 0.6191 0 1.0000
+## ns(year, 2)1 3.1197 0.2183 2.7068 3.5595 0 1.0513
+## ns(year, 2)2 3.2871 0.3209 2.6673 3.9287 0 1.1722
+## sigma        0.3121 0.0067 0.2994 0.3256 0 1.0015
 ## 
 ## MCMC summary:
 ## chains: 5 
-## iterations per chain: 5000 
-## burn-in per chain: 1000 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.4 min</code></pre>
-<hr />
+## time: 2.5 min</code></pre>
+</div>
+</div>
+<div id="two-step-approach-for-modelling-biomarker-variability" class="section level1" number="5">
+<h1><span class="header-section-number">5</span> Two step approach for
+modelling biomarker variability</h1>
+<p>This section illustrates the two step approach for incorporating time
+dependent biomarker variability into a joint model, as described in the
+accompanying paper. The approach uses the absolute residuals from an
+initial linear mixed effects model as empirical proxies for within
+subject variability. A correction is applied to the log absolute
+residuals so that, under normally distributed residual errors, their
+expected value corresponds to the log residual standard deviation.</p>
+<div id="step-1-fit-the-initial-longitudinal-model-and-derive-the-variability-measure" class="section level2" number="5.1">
+<h2><span class="header-section-number">5.1</span> Step 1: Fit the
+initial longitudinal model and derive the variability measure</h2>
+<p>We first fit a linear mixed effects model for log serum bilirubin,
+assuming constant residual variance. The absolute residuals are then
+extracted and transformed into corrected log absolute residuals.</p>
+<pre class="r"><code># Fit the initial longitudinal model
+fit_mean_var &lt;- lme(
+  log(serBilir) ~ ns(year, 2),
+  random = ~ ns(year, 2) | id,
+  data = pbc2
+)
+
+# Extract residuals
+pbc2$resid &lt;- residuals(fit_mean_var)
+pbc2$resid_abs &lt;- abs(pbc2$resid)
+
+# Calculate the correction constant
+expected_log_abs_z &lt;- 0.5 * (
+  digamma(0.5) + log(2)
+)
+
+# Calculate corrected log absolute residuals
+pbc2$log_resid_abs_corr &lt;-
+  log(pbc2$resid_abs) - expected_log_abs_z
+
+pbc2$log_serBilir=log(pbc2$serBilir)</code></pre>
+</div>
+<div id="step-2-model-the-variability-measure" class="section level2" number="5.2">
+<h2><span class="header-section-number">5.2</span> Step 2: Model the
+variability measure</h2>
+<p>The corrected log absolute residuals are modelled as a longitudinal
+outcome using a linear mixed effects model with subject specific random
+intercepts and slopes.</p>
+<pre class="r"><code>  fit_var &lt;- lme(
+    log_resid_abs_corr ~ year,
+    random = ~ year | id,
+    data = pbc2
+  )</code></pre>
+</div>
+<div id="step-3-fit-the-joint-model-incorporating-biomarker-mean-and-variability" class="section level2" number="5.3">
+<h2><span class="header-section-number">5.3</span> Step 3: Fit the joint
+model incorporating biomarker mean and variability</h2>
+<p>The two longitudinal submodels are combined in a joint model. The
+current underlying biomarker value is linked to the hazard through a
+current value association, while the variability process is linked
+through the exponentiated fitted trajectory of the corrected log
+absolute residuals.</p>
+<pre class="r"><code>fit_mean_var &lt;- lme(
+  log_serBilir ~ ns(year, 2),
+  random = ~ ns(year, 2) | id,
+  data = pbc2
+)
+
+fit_var &lt;- lme(
+    log_resid_abs_corr ~ year,
+    random = ~ year | id,
+    data = pbc2
+)
+
+Mixed_var &lt;- list(
+  fit_mean_var,
+  fit_var
+)
+
+fforms_var &lt;- list(
+  log_serBilir = ~ value(log_serBilir),
+  log_resid_abs_corr = ~ vexp(value(log_resid_abs_corr))
+)
+
+fit_cox_var &lt;- coxph(
+  Surv(years, status2) ~ sex,
+  data = pbc2.id,
+  x = TRUE
+)
+
+jm_variability &lt;- jm(
+    fit_cox_var,
+    Mixed_var,
+    time_var = &quot;year&quot;,
+    functional_forms = fforms_var,
+    n_chains = 5,
+    n_iter = 10000,
+    n_burnin = 5000
+  )
+
+summary(jm_variability)</code></pre>
+<pre><code>## 
+## Call:
+## JMbayes2::jm(Surv_object = fit_cox_var, Mixed_objects = Mixed_var, 
+##     time_var = &quot;year&quot;, functional_forms = fforms_var, n_chains = 5, 
+##     n_iter = 10000, n_burnin = 5000)
+## 
+## Data Descriptives:
+## Number of groups: 312        Number of events: 169 (54.2%)
+## Number of observations:
+##   log_serBilir: 1945
+##   log_resid_abs_corr: 1945
+## 
+##                   DIC     WAIC      LPML
+## marginal     9935.501 10010.60 -5308.089
+## conditional 11751.920 11427.02 -6171.548
+## 
+## Random-effects covariance matrix:
+##                                           
+##        StdDev   Corr                      
+## (Intr) 1.0066 (Intr) n(,2)1 n(,2)2 (Intr) 
+## n(,2)1 2.3285 0.3224                      
+## n(,2)2 2.2174 0.2549 0.5215               
+## (Intr) 0.4636 0.2422 0.4707 0.2024        
+## year   0.0834 0.2091 0.1097 0.3432 -0.5256
+## 
+## Survival outcome:
+##                                    Mean  StDev    2.5%  97.5%      P   Rhat
+## sexfemale                       -0.1362 0.2848 -0.6797 0.4290 0.6294 1.0018
+## value(log_serBilir)              1.2346 0.1035  1.0352 1.4403 0.0000 1.0217
+## vexp(value(log_resid_abs_corr))  3.4956 1.3922  1.0111 6.4799 0.0051 1.0258
+## 
+## Longitudinal outcome: log_serBilir (family = gaussian, link = identity)
+##                Mean  StDev   2.5%  97.5% P   Rhat
+## (Intercept)  0.5109 0.0580 0.3959 0.6241 0 1.0008
+## ns(year, 2)1 2.3740 0.1810 2.0235 2.7320 0 1.0298
+## ns(year, 2)2 2.2312 0.2624 1.7352 2.7557 0 1.0501
+## sigma        0.3011 0.0061 0.2894 0.3131 0 1.0046
+## 
+## Longitudinal outcome: log_resid_abs_corr (family = gaussian, link = identity)
+##                Mean  StDev    2.5%   97.5%      P   Rhat
+## (Intercept) -1.5102 0.0444 -1.5963 -1.4210 0.0000 1.0174
+## year         0.0148 0.0131 -0.0104  0.0413 0.2474 1.0204
+## sigma        1.0855 0.0206  1.0463  1.1257 0.0000 1.0267
+## 
+## MCMC summary:
+## chains: 5 
+## iterations per chain: 10000 
+## burn-in per chain: 5000 
+## thinning: 1 
+## time: 3.4 min</code></pre>
 <h2>
 References
 </h2>
