@@ -68,14 +68,14 @@ fit_cox <- coxph(
 
 ## Current value
 
-```{r eval=FALSE}
+```{r}
 jm_current <- jm(
   fit_cox,
   fit_mixed,
   time_var = "year",
   n_chains = 5,
-  n_iter = 5000,
-  n_burnin = 1000
+  n_iter = 10000,
+  n_burnin = 5000
 )
 
 summary(jm_current)
@@ -85,7 +85,7 @@ summary(jm_current)
 
 ## Time-dependent slope
 
-```{r eval=FALSE}
+```{r}
 jm_slope <- update(
   jm_current,
   functional_forms = ~ velocity(log(serBilir))
@@ -98,7 +98,7 @@ summary(jm_slope)
 
 ## Acceleration
 
-```{r eval=FALSE}
+```{r}
 jm_acceleration <- update(
   jm_current,
   functional_forms = ~ acceleration(log(serBilir))
@@ -111,7 +111,7 @@ summary(jm_acceleration)
 
 ## Cumulative effect
 
-```{r eval=FALSE}
+```{r}
 jm_auc <- update(
   jm_current,
   functional_forms = ~ area(log(serBilir))
@@ -126,7 +126,7 @@ summary(jm_auc)
 
 The hazard depends on the average biomarker exposure over the previous year.
 
-```{r eval=FALSE}
+```{r}
 jm_auc_recent <- update(
   jm_current,
   functional_forms =
@@ -140,7 +140,7 @@ summary(jm_auc_recent)
 
 ## Change from baseline
 
-```{r eval=FALSE}
+```{r}
 jm_delta <- update(
   jm_current,
   functional_forms = ~ Delta(log(serBilir))
@@ -153,7 +153,7 @@ summary(jm_delta)
 
 ## Change over the previous year
 
-```{r eval=FALSE}
+```{r}
 jm_delta_recent <- update(
   jm_current,
   functional_forms =
