@@ -11,7 +11,7 @@
 
 <meta name="author" content="Companion code for: Functional forms in joint models for longitudinal and time-to-event data" />
 
-<meta name="date" content="2026-12-16" />
+<meta name="date" content="2026-12-19" />
 
 <title>Illustration of Functional Forms in Joint Models using JMbayes2</title>
 
@@ -1489,7 +1489,7 @@ font-size: 0.95em;
 Models using JMbayes2</h1>
 <h4 class="author">Companion code for: Functional forms in joint models
 for longitudinal and time-to-event data</h4>
-<h4 class="date">2026-12-16</h4>
+<h4 class="date">2026-12-19</h4>
 
 </div>
 
@@ -1594,7 +1594,7 @@ summary(jm_current)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 1.9 min</code></pre>
+## time: 1.3 min</code></pre>
 <hr />
 </div>
 <div id="time-dependent-slope" class="section level2" number="4.2">
@@ -1645,7 +1645,7 @@ summary(jm_slope)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.6 min</code></pre>
+## time: 1.3 min</code></pre>
 <hr />
 </div>
 <div id="acceleration" class="section level2" number="4.3">
@@ -1695,7 +1695,7 @@ summary(jm_acceleration)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.5 min</code></pre>
+## time: 1.3 min</code></pre>
 <hr />
 </div>
 <div id="cumulative-effect" class="section level2" number="4.4">
@@ -1746,7 +1746,7 @@ summary(jm_auc)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.6 min</code></pre>
+## time: 1.3 min</code></pre>
 <hr />
 </div>
 <div id="restricted-cumulative-effect" class="section level2" number="4.5">
@@ -1803,7 +1803,7 @@ summary(jm_auc_recent)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.5 min</code></pre>
+## time: 1.6 min</code></pre>
 <hr />
 </div>
 <div id="change-from-baseline" class="section level2" number="4.6">
@@ -1854,7 +1854,7 @@ summary(jm_delta)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.4 min</code></pre>
+## time: 1.4 min</code></pre>
 <hr />
 </div>
 <div id="change-over-the-previous-year" class="section level2" number="4.7">
@@ -1909,12 +1909,11 @@ summary(jm_delta_recent)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 2.5 min</code></pre>
+## time: 1.3 min</code></pre>
 </div>
-</div>
-<div id="two-step-approach-for-modelling-biomarker-variability" class="section level1" number="5">
-<h1><span class="header-section-number">5</span> Two step approach for
-modelling biomarker variability</h1>
+<div id="two-step-approach-for-modelling-biomarker-variability" class="section level2" number="4.8">
+<h2><span class="header-section-number">4.8</span> Two step approach for
+modelling biomarker variability</h2>
 <p>This section illustrates the two step approach for incorporating time
 dependent biomarker variability into a joint model, as described in the
 accompanying paper. The approach uses the absolute residuals from an
@@ -1922,9 +1921,9 @@ initial linear mixed effects model as empirical proxies for within
 subject variability. A correction is applied to the log absolute
 residuals so that, under normally distributed residual errors, their
 expected value corresponds to the log residual standard deviation.</p>
-<div id="step-1-fit-the-initial-longitudinal-model-and-derive-the-variability-measure" class="section level2" number="5.1">
-<h2><span class="header-section-number">5.1</span> Step 1: Fit the
-initial longitudinal model and derive the variability measure</h2>
+<div id="step-1-fit-the-initial-longitudinal-model-and-derive-the-variability-measure" class="section level3" number="4.8.1">
+<h3><span class="header-section-number">4.8.1</span> Step 1: Fit the
+initial longitudinal model and derive the variability measure</h3>
 <p>We first fit a linear mixed effects model for log serum bilirubin,
 assuming constant residual variance. The absolute residuals are then
 extracted and transformed into corrected log absolute residuals.</p>
@@ -1950,9 +1949,9 @@ pbc2$log_resid_abs_corr &lt;-
 
 pbc2$log_serBilir=log(pbc2$serBilir)</code></pre>
 </div>
-<div id="step-2-model-the-variability-measure" class="section level2" number="5.2">
-<h2><span class="header-section-number">5.2</span> Step 2: Model the
-variability measure</h2>
+<div id="step-2-model-the-variability-measure" class="section level3" number="4.8.2">
+<h3><span class="header-section-number">4.8.2</span> Step 2: Model the
+variability measure</h3>
 <p>The corrected log absolute residuals are modelled as a longitudinal
 outcome using a linear mixed effects model with subject specific random
 intercepts and slopes.</p>
@@ -1962,14 +1961,18 @@ intercepts and slopes.</p>
     data = pbc2
   )</code></pre>
 </div>
-<div id="step-3-fit-the-joint-model-incorporating-biomarker-mean-and-variability" class="section level2" number="5.3">
-<h2><span class="header-section-number">5.3</span> Step 3: Fit the joint
-model incorporating biomarker mean and variability</h2>
+<div id="step-3-fit-the-joint-model-incorporating-biomarker-mean-and-variability" class="section level3" number="4.8.3">
+<h3><span class="header-section-number">4.8.3</span> Step 3: Fit the
+joint model incorporating biomarker mean and variability</h3>
 <p>The two longitudinal submodels are combined in a joint model. The
 current underlying biomarker value is linked to the hazard through a
-current value association, while the variability process is linked
+current-value association, while the variability process is linked
 through the exponentiated fitted trajectory of the corrected log
-absolute residuals.</p>
+absolute residuals. Since the variability submodel is fitted on the log
+scale, the <code>vexp()</code> transformation is used to exponentiate
+its fitted trajectory and return it to the original scale, thereby
+expressing the variability measure on the same scale as the
+biomarker.</p>
 <pre class="r"><code>fit_mean_var &lt;- lme(
   log_serBilir ~ ns(year, 2),
   random = ~ ns(year, 2) | id,
@@ -2058,13 +2061,14 @@ summary(jm_variability)</code></pre>
 ## iterations per chain: 10000 
 ## burn-in per chain: 5000 
 ## thinning: 1 
-## time: 3.4 min</code></pre>
+## time: 2.1 min</code></pre>
 <h2>
 References
 </h2>
 <p>Rizopoulos D, Miranda Afonso P, Papageorgiou G. <strong>JMbayes2:
 Extended Joint Models for Longitudinal and Time-to-Event Data</strong>.
 R package version 0.5-95; 2025. Available at: <a href="https://github.com/drizopoulos/jmbayes2" class="uri">https://github.com/drizopoulos/jmbayes2</a>.</p>
+</div>
 </div>
 </div>
 
@@ -2117,7 +2121,7 @@ $(document).ready(function ()  {
 
     // establish options
     var options = {
-      selectors: "h1,h2",
+      selectors: "h1,h2,h3",
       theme: "bootstrap3",
       context: '.toc-content',
       hashGenerator: function (text) {
